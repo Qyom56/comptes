@@ -238,7 +238,8 @@ table.tab { width: 100%; border-collapse: collapse; font-size: 14px; }
     <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 19V12M12 19V7M18 19V4"/></svg></div>
     <h1>Mes comptes</h1>
     <p id="verrou-texte">Entre ton mot de passe pour déchiffrer tes données.</p>
-    <input class="champ" id="mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <input class="champ" id="mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <label class="case" style="margin-bottom:0"><input type="checkbox" id="voir"> Afficher le mot de passe</label>
     <label class="case"><input type="checkbox" id="souvenir" checked> Rester connecté sur cet appareil</label>
     <button class="bouton" id="ouvrir" type="submit">Ouvrir</button>
     <div id="verrou-message" role="status"></div>
@@ -343,7 +344,7 @@ async function memo(action, valeur) {
 
 // ---------------------------------------------------------------- dechiffrement
 async function deriver(mdp, sel, iterations) {
-  const brut = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  const brut = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp.normalize('NFC').replace(/\u2019/g, "'").trim()), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: octets(sel), iterations, hash: 'SHA-256' }, brut,
     { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
 }
@@ -380,6 +381,7 @@ async function demarrer() {
   verrou();
 }
 
+$('#voir').addEventListener('change', e => { $('#mdp').type = e.target.checked ? 'text' : 'password'; });
 $('#verrou-form').addEventListener('submit', async e => {
   e.preventDefault();
   const bouton = $('#ouvrir'); bouton.disabled = true;

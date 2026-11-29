@@ -1,0 +1,22 @@
+{
+ "name": "Mes comptes",
+ "short_name": "Comptes",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4F6FA",
+ "theme_color": "#1E3A5F",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icone-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
